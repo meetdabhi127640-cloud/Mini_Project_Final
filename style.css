@@ -1,0 +1,265 @@
+/* ============================================
+   style.css - SkillHub Custom Styles
+   ============================================
+   Bootstrap 5 is already included via CDN.
+   This file adds:
+   - Custom color theme (Professional Blue + Accent colors)
+   - Hero section styles
+   - Card hover effects
+   - Sidebar menu styles
+   - Dashboard stat cards
+   - Search box styling
+   ============================================ */
+
+/* ---------- GLOBAL RESETS ---------- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #f8f9fa;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* ---------- THEME COLORS ----------
+   Primary Blue: #0d6efd (Bootstrap)
+   Accent: #2563eb  (Dark Blue)
+   Light Background: #f0f4ff
+   ---------- */
+
+/* ---------- HERO SECTION (index.php) ---------- */
+.hero-section {
+    background: linear-gradient(135deg, #eef4ff 0%, #f8f9ff 50%, #f0fdf4 100%);
+    min-height: 500px;
+    position: relative;
+    overflow: hidden;
+}
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: -100px;
+    right: -100px;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(13,110,253,0.1) 0%, transparent 70%);
+    border-radius: 50%;
+}
+.hero-image {
+    position: relative;
+    animation: float 3s ease-in-out infinite;
+}
+.icon-bubble {
+    animation: pop 2s ease-in-out infinite;
+}
+.icon-bubble:nth-child(2) { animation-delay: 0.3s; }
+.icon-bubble:nth-child(3) { animation-delay: 0.6s; }
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+@keyframes pop {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+/* ---------- SEARCH BOX ---------- */
+.search-box {
+    border: 2px solid rgba(13,110,253,0.2);
+    transition: all 0.3s ease;
+}
+.search-box:focus-within {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 5px rgba(13,110,253,0.1);
+}
+
+/* ---------- CARD HOVER EFFECTS ---------- */
+.hover-shadow {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.hover-shadow:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(13,110,253,0.15) !important;
+}
+
+/* Freelancer card */
+.freelancer-card {
+    border: 1px solid transparent !important;
+    transition: all 0.3s;
+}
+.freelancer-card:hover {
+    border-color: #0d6efd !important;
+}
+
+/* Category card */
+.category-card {
+    transition: all 0.3s;
+    cursor: pointer;
+}
+.category-card:hover {
+    transform: scale(1.03);
+}
+.category-card:hover .category-icon {
+    background-color: #0d6efd !important;
+    color: white !important;
+}
+.category-icon {
+    transition: all 0.3s;
+}
+
+/* Profile images fallback */
+.profile-img-lg, .profile-img-xl {
+    background: linear-gradient(135deg, #dbeafe 0%, #e0e7ff 100%);
+}
+
+/* ---------- AUTH PAGE (login.php, register.php) ---------- */
+.auth-page {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+}
+.auth-page .card {
+    border-radius: 20px;
+}
+.auth-page .btn-check:checked + .btn {
+    background-color: #0d6efd;
+    color: white;
+    box-shadow: 0 5px 15px rgba(13,110,253,0.4);
+}
+
+/* ---------- SIDEBAR MENU ---------- */
+.sidebar-menu {
+    z-index: 10;
+}
+.side-link {
+    display: block;
+    padding: 10px 16px;
+    margin: 2px 8px;
+    border-radius: 10px;
+    color: #333;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: all 0.2s;
+    font-weight: 500;
+}
+.side-link:hover {
+    background-color: #eef4ff;
+    color: #0d6efd;
+    padding-left: 20px;
+}
+.side-link.active {
+    background-color: #0d6efd;
+    color: white !important;
+    box-shadow: 0 5px 15px rgba(13,110,253,0.3);
+}
+/* Admin sidebar dark version */
+.bg-dark .side-link:hover {
+    background-color: rgba(255,255,255,0.1);
+    color: #ffc107 !important;
+}
+.bg-dark .side-link.active {
+    background-color: #ffc107 !important;
+    color: #212529 !important;
+    box-shadow: 0 5px 15px rgba(255,193,7,0.3);
+}
+
+/* ---------- STATISTICS CARDS (Dashboard & Admin) ---------- */
+.stat-card {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+    cursor: default;
+}
+.stat-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100px;
+    height: 100px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 0 0 0 100%;
+}
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15) !important;
+}
+.stat-card i {
+    position: absolute;
+    bottom: 15px;
+    right: 20px;
+}
+
+/* ---------- BADGE COLORS FOR PROJECT STATUS ---------- */
+.badge {
+    font-size: 0.75rem;
+    padding: 6px 12px;
+    border-radius: 20px;
+}
+
+/* ---------- TABLES (Admin Panel) ---------- */
+table th {
+    font-weight: 600;
+    background-color: #f8f9fa;
+    border-bottom: 2px solid #e5e7eb;
+}
+table tr:hover {
+    background-color: #f8faff;
+}
+
+/* ---------- BUTTON IMPROVEMENTS ---------- */
+.btn {
+    transition: all 0.2s;
+}
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+.btn-primary {
+    background: linear-gradient(135deg, #2563eb 0%, #0d6efd 100%);
+    border: none;
+}
+.btn-primary:hover {
+    background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%);
+}
+
+/* ---------- FORM VALIDATION ---------- */
+.form-control:focus,
+.form-select:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 4px rgba(13,110,253,0.1);
+}
+
+/* ---------- RESPONSIVE: Mobile ---------- */
+@media (max-width: 991.98px) {
+    .sidebar-menu {
+        position: relative !important;
+        height: auto !important;
+        padding-bottom: 20px;
+    }
+    .hero-section {
+        padding-top: 20px;
+    }
+    .search-box {
+        border-radius: 20px !important;
+        padding: 12px !important;
+    }
+    .main-content {
+        padding: 20px 10px !important;
+    }
+}
+@media (max-width: 576px) {
+    .stat-card h2 {
+        font-size: 1.7rem;
+    }
+    .hero-section h1 {
+        font-size: 2rem;
+    }
+}
+
+/* ---------- FOOTER ---------- */
+footer a:hover {
+    color: #0d6efd !important;
+}
+
+/* ---------- STEP NUMBERS (How it works) ---------- */
+.step-number {
+    font-weight: bold;
+}
